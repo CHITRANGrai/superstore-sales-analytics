@@ -1,0 +1,17 @@
+table DimShipMode
+	lineageTag: 0c84dc3a-acf6-43fe-9a9d-1ccd43388117
+	column ShipMode
+		dataType: string
+		lineageTag: 59b3c572-6ac6-4be3-ba5f-36890688aab1
+		summarizeBy: none
+		sourceColumn: ShipMode
+		isKey
+	partition DimShipMode = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:/Users/angry/Downloads/analytics-portfolio/superstore-sales-analytics/powerbi/csv/DimShipMode.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promote = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promote, {{"ShipMode", type text}})
+			in
+			    Typed

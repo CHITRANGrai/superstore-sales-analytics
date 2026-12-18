@@ -1,0 +1,17 @@
+table DimCategory
+	lineageTag: 9099a032-0aa3-4c21-952a-6fc8ecbf30c0
+	column Category
+		dataType: string
+		lineageTag: 99d33b67-d081-408d-b6e8-0ade67d4e0f2
+		summarizeBy: none
+		sourceColumn: Category
+		isKey
+	partition DimCategory = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:/Users/angry/Downloads/analytics-portfolio/superstore-sales-analytics/powerbi/csv/DimCategory.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promote = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promote, {{"Category", type text}})
+			in
+			    Typed

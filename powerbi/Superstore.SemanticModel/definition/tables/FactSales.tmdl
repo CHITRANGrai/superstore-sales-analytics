@@ -1,0 +1,113 @@
+table FactSales
+	lineageTag: c72da83d-49d9-4055-a801-aed0ef4f76e2
+	column LineID
+		dataType: int64
+		lineageTag: 3edd6ca7-727e-4e73-9500-a051cda0ce5a
+		summarizeBy: none
+		sourceColumn: LineID
+		formatString: '#,0'
+		isKey
+	column OrderID
+		dataType: string
+		lineageTag: 352655e6-1688-4392-9dff-d035d9e5da45
+		summarizeBy: none
+		sourceColumn: OrderID
+	column Date
+		dataType: dateTime
+		lineageTag: 1901c236-d589-4962-a40e-c25a10a53447
+		summarizeBy: none
+		sourceColumn: Date
+		formatString: 'yyyy-mm-dd'
+	column Region
+		dataType: string
+		lineageTag: a7d70990-b1cc-4590-8780-1e4d36f4eaed
+		summarizeBy: none
+		sourceColumn: Region
+	column Segment
+		dataType: string
+		lineageTag: 900bd0a9-7ebc-4e21-918a-4132188d6175
+		summarizeBy: none
+		sourceColumn: Segment
+	column Category
+		dataType: string
+		lineageTag: 582b18b1-3478-4a71-b419-3e0ad1c06829
+		summarizeBy: none
+		sourceColumn: Category
+	column SubCategory
+		dataType: string
+		lineageTag: 1e802aee-8304-42be-bf02-77600f788083
+		summarizeBy: none
+		sourceColumn: SubCategory
+	column State
+		dataType: string
+		lineageTag: d6b28e89-693b-410f-a56e-3e91ad0d0a3e
+		summarizeBy: none
+		sourceColumn: State
+	column ShipMode
+		dataType: string
+		lineageTag: c9d75fb2-44a6-49f2-998b-3bd703b8ecba
+		summarizeBy: none
+		sourceColumn: ShipMode
+	column Sales
+		dataType: double
+		lineageTag: 2f806350-5250-4a00-8c81-26365521bf37
+		summarizeBy: sum
+		sourceColumn: Sales
+		formatString: '#,0.00'
+	column Quantity
+		dataType: int64
+		lineageTag: be909a28-ce5a-4e8c-aee4-c8c7cc46c7e7
+		summarizeBy: sum
+		sourceColumn: Quantity
+		formatString: '#,0'
+	column Discount
+		dataType: double
+		lineageTag: dd9e9957-4884-4a13-ab0c-72bc34fc604e
+		summarizeBy: average
+		sourceColumn: Discount
+		formatString: 0.00%
+	column Profit
+		dataType: double
+		lineageTag: c452dd7a-8236-41d6-b1b2-8be7dd1b6e80
+		summarizeBy: sum
+		sourceColumn: Profit
+		formatString: '#,0.00'
+	measure 'Total Sales' = SUM ( FactSales[Sales] )
+		formatString: '#,0.00'
+	measure 'Total Profit' = SUM ( FactSales[Profit] )
+		formatString: '#,0.00'
+	measure 'Total Quantity' = SUM ( FactSales[Quantity] )
+		formatString: '#,0'
+	measure 'Order Count' = DISTINCTCOUNT ( FactSales[OrderID] )
+		formatString: '#,0'
+	measure 'Profit Margin' = DIVIDE ( [Total Profit], [Total Sales] )
+		formatString: 0.00%
+	measure 'Average Discount' = AVERAGE ( FactSales[Discount] )
+		formatString: 0.00%
+	measure 'Average Order Value' = DIVIDE ( [Total Sales], [Order Count] )
+		formatString: '#,0.00'
+	measure 'Sales PY' = CALCULATE ( [Total Sales], DATEADD ( DimDate[Date], -1, YEAR ) )
+		formatString: '#,0.00'
+	measure 'Profit PY' = CALCULATE ( [Total Profit], DATEADD ( DimDate[Date], -1, YEAR ) )
+		formatString: '#,0.00'
+	measure 'Sales YoY' = DIVIDE ( [Total Sales] - [Sales PY], [Sales PY] )
+		formatString: 0.00%
+	measure 'Sales MoM' = DIVIDE ( [Total Sales] - CALCULATE ( [Total Sales], DATEADD ( DimDate[Date], -1, MONTH ) ), CALCULATE ( [Total Sales], DATEADD ( DimDate[Date], -1, MONTH ) ) )
+		formatString: 0.00%
+	measure 'Running Sales' = CALCULATE ( [Total Sales], FILTER ( ALL ( DimDate[Date] ), DimDate[Date] <= MAX ( DimDate[Date] ) ) )
+		formatString: '#,0.00'
+	measure 'Sales Pct of Total' = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALL ( FactSales ) ) )
+		formatString: 0.00%
+	measure 'Profit Rank' = RANKX ( ALL ( DimSubCategory[SubCategory] ), [Total Profit], , DESC, DENSE )
+		formatString: '0'
+	measure 'Sales Moving Average 3' = AVERAGEX ( DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -3, MONTH ), [Total Sales] )
+		formatString: '#,0.00'
+	partition FactSales = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:/Users/angry/Downloads/analytics-portfolio/superstore-sales-analytics/powerbi/csv/FactSales.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promote = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promote, {{"LineID", Int64.Type}, {"OrderID", type text}, {"Date", type date}, {"Region", type text}, {"Segment", type text}, {"Category", type text}, {"SubCategory", type text}, {"State", type text}, {"ShipMode", type text}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Profit", type number}})
+			in
+			    Typed

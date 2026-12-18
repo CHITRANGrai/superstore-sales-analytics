@@ -1,0 +1,17 @@
+table DimSubCategory
+	lineageTag: 3dda6a20-02b9-4434-8c39-119da0031a56
+	column SubCategory
+		dataType: string
+		lineageTag: c30dfe95-80a2-44f2-a3ed-b724188e447c
+		summarizeBy: none
+		sourceColumn: SubCategory
+		isKey
+	partition DimSubCategory = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:/Users/angry/Downloads/analytics-portfolio/superstore-sales-analytics/powerbi/csv/DimSubCategory.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promote = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promote, {{"SubCategory", type text}})
+			in
+			    Typed

@@ -1,0 +1,159 @@
+{
+  "source": "Tableau Sample - Superstore, public demonstration file",
+  "source_url": "https://gist.githubusercontent.com/SharmaAshwini/8bd642f6c46792a9c40c8ccad60391e9/raw/Sample_Superstore.csv",
+  "license_note": "Tableau publishes this file as sample data for learning. This copy was downloaded from a public gist mirror of that sample. It is not store data from a real company.",
+  "rows": {
+    "rows_in_file": 9994,
+    "rows_kept": 9994,
+    "rows_dropped": 0,
+    "ship_before_order": 0
+  },
+  "date_min": "2014-01-03",
+  "date_max": "2017-12-30",
+  "sales": 2297200.86,
+  "profit": 286397.02,
+  "margin": 0.1247,
+  "orders": 5009,
+  "quantity": 37873,
+  "avg_order_value": 458.61,
+  "years": {
+    "2014": {
+      "sales": 484247.5,
+      "profit": 49543.97,
+      "orders": 969
+    },
+    "2015": {
+      "sales": 470532.51,
+      "profit": 61618.6,
+      "orders": 1038
+    },
+    "2016": {
+      "sales": 609205.6,
+      "profit": 81795.17,
+      "orders": 1315
+    },
+    "2017": {
+      "sales": 733215.26,
+      "profit": 93439.27,
+      "orders": 1687
+    }
+  },
+  "sales_yoy_2017": 0.2036,
+  "profit_yoy_2017": 0.1424,
+  "regions": [
+    {
+      "Region": "Central",
+      "sales": 501239.8908,
+      "profit": 39706.3625,
+      "margin": 0.0792
+    },
+    {
+      "Region": "East",
+      "sales": 678781.24,
+      "profit": 91522.78,
+      "margin": 0.1348
+    },
+    {
+      "Region": "South",
+      "sales": 391721.905,
+      "profit": 46749.4303,
+      "margin": 0.1193
+    },
+    {
+      "Region": "West",
+      "sales": 725457.8245,
+      "profit": 108418.4489,
+      "margin": 0.1494
+    }
+  ],
+  "categories": [
+    {
+      "Category": "Furniture",
+      "sales": 741999.7953,
+      "profit": 18451.2728,
+      "margin": 0.0249
+    },
+    {
+      "Category": "Office Supplies",
+      "sales": 719047.032,
+      "profit": 122490.8008,
+      "margin": 0.1704
+    },
+    {
+      "Category": "Technology",
+      "sales": 836154.033,
+      "profit": 145454.9481,
+      "margin": 0.174
+    }
+  ],
+  "worst_subcategories": [
+    {
+      "Sub-Category": "Tables",
+      "sales": 206965.53,
+      "profit": -17725.48,
+      "discount": 0.26
+    },
+    {
+      "Sub-Category": "Bookcases",
+      "sales": 114880.0,
+      "profit": -3472.56,
+      "discount": 0.21
+    },
+    {
+      "Sub-Category": "Supplies",
+      "sales": 46673.54,
+      "profit": -1189.1,
+      "discount": 0.08
+    }
+  ],
+  "best_subcategory": {
+    "Sub-Category": "Copiers",
+    "sales": 149528.03,
+    "profit": 55617.82,
+    "discount": 0.16
+  },
+  "discount_bands": [
+    {
+      "Band": "0%",
+      "sales": 1087908.47,
+      "profit": 320987.6032,
+      "lines": 4798,
+      "margin": 0.2951
+    },
+    {
+      "Band": "0-20%",
+      "sales": 846522.2405,
+      "profit": 100785.4745,
+      "lines": 3803,
+      "margin": 0.1191
+    },
+    {
+      "Band": "20-40%",
+      "sales": 234137.8978,
+      "profit": -35817.4655,
+      "lines": 460,
+      "margin": -0.153
+    },
+    {
+      "Band": "Above 40%",
+      "sales": 128632.252,
+      "profit": -99558.5905,
+      "lines": 933,
+      "margin": -0.774
+    }
+  ],
+  "model": {
+    "target": "Profit on a line item",
+    "features": [
+      "Discount",
+      "Quantity",
+      "Category",
+      "Region"
+    ],
+    "split": "75/25 random holdout, random_state 42",
+    "holdout_r2": 0.06,
+    "discount_coefficient": -243.94,
+    "note": "A line-level fit. It is an association in this file, not a pricing rule."
+  },
+  "dashboard_rows": 9994
+}

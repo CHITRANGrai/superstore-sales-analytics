@@ -1,0 +1,43 @@
+Total Sales = SUM ( FactSales[Sales] )
+
+Total Profit = SUM ( FactSales[Profit] )
+
+Total Quantity = SUM ( FactSales[Quantity] )
+
+Order Count = DISTINCTCOUNT ( FactSales[OrderID] )
+
+Profit Margin = DIVIDE ( [Total Profit], [Total Sales] )
+
+Average Discount = AVERAGE ( FactSales[Discount] )
+
+Average Order Value = DIVIDE ( [Total Sales], [Order Count] )
+
+Sales PY = CALCULATE ( [Total Sales], DATEADD ( DimDate[Date], -1, YEAR ) )
+
+Profit PY = CALCULATE ( [Total Profit], DATEADD ( DimDate[Date], -1, YEAR ) )
+
+Sales YoY = DIVIDE ( [Total Sales] - [Sales PY], [Sales PY] )
+
+Sales MoM =
+DIVIDE (
+    [Total Sales] - CALCULATE ( [Total Sales], DATEADD ( DimDate[Date], -1, MONTH ) ),
+    CALCULATE ( [Total Sales], DATEADD ( DimDate[Date], -1, MONTH ) )
+)
+
+Running Sales =
+CALCULATE (
+    [Total Sales],
+    FILTER ( ALL ( DimDate[Date] ), DimDate[Date] <= MAX ( DimDate[Date] ) )
+)
+
+Sales Pct of Total =
+DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALL ( FactSales ) ) )
+
+Profit Rank =
+RANKX ( ALL ( DimSubCategory[SubCategory] ), [Total Profit], , DESC, DENSE )
+
+Sales Moving Average 3 =
+AVERAGEX (
+    DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -3, MONTH ),
+    [Total Sales]
+)

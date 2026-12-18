@@ -1,0 +1,17 @@
+table DimSegment
+	lineageTag: d4b54539-2833-4415-ba55-793035d03b12
+	column Segment
+		dataType: string
+		lineageTag: 78f58bd9-9301-4f96-a015-4ddc65ba3add
+		summarizeBy: none
+		sourceColumn: Segment
+		isKey
+	partition DimSegment = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:/Users/angry/Downloads/analytics-portfolio/superstore-sales-analytics/powerbi/csv/DimSegment.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promote = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promote, {{"Segment", type text}})
+			in
+			    Typed

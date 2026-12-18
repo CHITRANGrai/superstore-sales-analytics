@@ -1,0 +1,40 @@
+table DimDate
+	lineageTag: 853f282b-2d63-45fc-b07f-37df6638142f
+	column Date
+		dataType: dateTime
+		lineageTag: fef551c4-5a47-46a5-a4e6-f612c9e9b81b
+		summarizeBy: none
+		sourceColumn: Date
+		formatString: 'yyyy-mm-dd'
+		isKey
+	column Year
+		dataType: int64
+		lineageTag: adf36616-61e3-49fb-b552-ef2bbd22be68
+		summarizeBy: none
+		sourceColumn: Year
+		formatString: '0'
+	column MonthNumber
+		dataType: int64
+		lineageTag: bb797605-bdda-4699-9614-846e44165fe7
+		summarizeBy: none
+		sourceColumn: MonthNumber
+		formatString: '0'
+	column MonthName
+		dataType: string
+		lineageTag: 0d8f0acd-5005-419b-abe5-1ab5be474a7f
+		summarizeBy: none
+		sourceColumn: MonthName
+	column YearMonth
+		dataType: string
+		lineageTag: 4f786e80-c7d3-4e4d-97ff-26242d27ba6a
+		summarizeBy: none
+		sourceColumn: YearMonth
+	partition DimDate = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:/Users/angry/Downloads/analytics-portfolio/superstore-sales-analytics/powerbi/csv/DimDate.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promote = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promote, {{"Date", type date}, {"Year", Int64.Type}, {"MonthNumber", Int64.Type}, {"MonthName", type text}, {"YearMonth", type text}})
+			in
+			    Typed

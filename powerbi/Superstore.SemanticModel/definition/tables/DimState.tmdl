@@ -1,0 +1,17 @@
+table DimState
+	lineageTag: e14ffd7a-11ae-49d9-98b3-cc8de5d19cdf
+	column State
+		dataType: string
+		lineageTag: 3f94d835-061b-49d0-9d88-932c7a47b87c
+		summarizeBy: none
+		sourceColumn: State
+		isKey
+	partition DimState = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:/Users/angry/Downloads/analytics-portfolio/superstore-sales-analytics/powerbi/csv/DimState.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promote = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promote, {{"State", type text}})
+			in
+			    Typed

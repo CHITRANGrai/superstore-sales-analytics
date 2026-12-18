@@ -1,0 +1,27 @@
+relationship FactRegion
+	fromColumn: FactSales.Region
+	toColumn: DimRegion.Region
+
+relationship FactSegment
+	fromColumn: FactSales.Segment
+	toColumn: DimSegment.Segment
+
+relationship FactCategory
+	fromColumn: FactSales.Category
+	toColumn: DimCategory.Category
+
+relationship FactSubCategory
+	fromColumn: FactSales.SubCategory
+	toColumn: DimSubCategory.SubCategory
+
+relationship FactState
+	fromColumn: FactSales.State
+	toColumn: DimState.State
+
+relationship FactShipMode
+	fromColumn: FactSales.ShipMode
+	toColumn: DimShipMode.ShipMode
+
+relationship FactDate
+	fromColumn: FactSales.Date
+	toColumn: DimDate.Date

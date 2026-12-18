@@ -1,0 +1,17 @@
+table DimRegion
+	lineageTag: 11fdc486-ac40-45a2-b269-2ec8c845dd02
+	column Region
+		dataType: string
+		lineageTag: 11132d4a-6ba3-4202-8569-44a46890a44d
+		summarizeBy: none
+		sourceColumn: Region
+		isKey
+	partition DimRegion = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:/Users/angry/Downloads/analytics-portfolio/superstore-sales-analytics/powerbi/csv/DimRegion.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promote = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promote, {{"Region", type text}})
+			in
+			    Typed

@@ -1,0 +1,15 @@
+{
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": "5.55",
+      "type": "SharedResources"
+    }
+  },
+  "objects": {},
+  "publicCustomVisuals": [],
+  "resourcePackages": [],
+  "settings": {
+    "useStylableVisualContainerHeader": true
+  }
+}

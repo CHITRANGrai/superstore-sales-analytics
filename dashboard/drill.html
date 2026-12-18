@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep dive · Superstore sales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">Drill down</p>
+      <h1>Sub-categories and states</h1>
+      <p class="sub">Tables, bookcases, and supplies are the loss-making groups in the full file. Click a bar to carry that filter across both charts.</p>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Executive</a>
+      <a href="drill.html" aria-current="page">Deep dive</a>
+      <a href="details.html">Details</a>
+      <button id="theme" type="button">Theme</button>
+    </nav>
+  </header>
+  <div class="layout">
+    <aside id="filters"></aside>
+    <main>
+      <section class="kpis" id="kpis"></section>
+      <section class="grid">
+        <div class="card" id="subcat"></div>
+        <div class="card insights" id="insights"></div>
+        <div class="card wide" id="states"></div>
+      </section>
+      <p id="cross" class="sub">Click a bar to filter every chart.</p>
+    </main>
+  </div>
+  <footer>Built by Chitrang · <a href="https://github.com/CHITRANGrai/superstore-sales-analytics">GitHub</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
