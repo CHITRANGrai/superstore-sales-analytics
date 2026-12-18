@@ -63,7 +63,7 @@ Python, pandas, NumPy, scikit-learn, openpyxl, Plotly.js, Excel, Power BI projec
 
 ## Live demo
 
-LIVE_URL
+https://superstore-sales-analytics-seven.vercel.app
 
 ## Excel and Power BI
 
