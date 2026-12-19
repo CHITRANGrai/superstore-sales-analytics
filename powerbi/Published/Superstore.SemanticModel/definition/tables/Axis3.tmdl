@@ -1,0 +1,18 @@
+table 'Axis3'
+	lineageTag: c5776ca8-9e69-522f-ba46-7773f1c9455a
+
+	column 'Region'
+		dataType: string
+		lineageTag: 0c75c7c3-752e-5e54-9c55-d074b304e413
+		summarizeBy: none
+		sourceColumn: Region
+
+	partition 'Axis3' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\superstore-sales-analytics\powerbi\Published\csv\Axis3.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Region", type text}}, "en-US")
+			in
+				Typed

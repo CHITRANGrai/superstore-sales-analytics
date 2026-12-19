@@ -1,0 +1,19 @@
+relationship 897a7b73-9a0d-596e-b7dc-66803366bf1c
+	fromColumn: Activity.'Year'
+	toColumn: Axis1.'Year'
+
+relationship b0327eae-bd8a-589d-9586-c6cb7d8382f3
+	fromColumn: Activity.'Subcategory'
+	toColumn: Axis2.'Subcategory'
+
+relationship 64fd22a6-4cf3-5e29-a80a-b01fad49b43b
+	fromColumn: Activity.'Region'
+	toColumn: Axis3.'Region'
+
+relationship d6b0bde7-387b-5c9d-ab4e-e17f928a66a6
+	fromColumn: Activity.'Segment'
+	toColumn: Axis4.'Segment'
+
+relationship 05021470-1220-5711-81c7-c09dcec2e446
+	fromColumn: Activity.'Date'
+	toColumn: Axis5.'Date'

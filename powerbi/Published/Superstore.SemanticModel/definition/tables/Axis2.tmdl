@@ -1,0 +1,18 @@
+table 'Axis2'
+	lineageTag: 47da039a-17f4-52dd-9511-53dec7c51339
+
+	column 'Subcategory'
+		dataType: string
+		lineageTag: fb8d1b17-9319-56e5-9c8b-052a2e61f0c8
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+	partition 'Axis2' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\superstore-sales-analytics\powerbi\Published\csv\Axis2.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Subcategory", type text}}, "en-US")
+			in
+				Typed

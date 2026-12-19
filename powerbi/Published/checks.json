@@ -1,0 +1,104 @@
+[
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Sales], \"m1\", [Profit], \"m2\", [Margin], \"m3\", [Orders], \"m4\", [Order value], \"m5\", [Mean discount], \"m6\", [Lines], \"m7\", [Units sold], \"m8\", [Units per order], \"m9\", [Profit per order], \"m10\", [Median line sales], \"m11\", [Order days]))",
+    "expected": [
+      2297200.8603000003,
+      286397.0217,
+      0.12467217240315603,
+      5009.0,
+      458.61466566180883,
+      0.15620272163297977,
+      9994.0,
+      37873.0,
+      7.560990217608305,
+      57.17648666400479,
+      54.489999999999995,
+      1237.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Sales], \"m1\", [Profit], \"m2\", [Margin], \"m3\", [Orders], \"m4\", [Order value], \"m5\", [Mean discount], \"m6\", [Lines], \"m7\", [Units sold], \"m8\", [Units per order], \"m9\", [Profit per order], \"m10\", [Median line sales], \"m11\", [Order days]), Axis1[Year] = 2017)",
+    "expected": [
+      733215.2552,
+      93439.26960000001,
+      0.12743770528139445,
+      1687.0,
+      434.62670729104923,
+      0.15646739130434784,
+      3312.0,
+      12476.0,
+      7.395376407824541,
+      55.38783023117962,
+      53.81,
+      322.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Sales], \"m1\", [Profit], \"m2\", [Margin], \"m3\", [Orders], \"m4\", [Order value], \"m5\", [Mean discount], \"m6\", [Lines], \"m7\", [Units sold], \"m8\", [Units per order], \"m9\", [Profit per order], \"m10\", [Median line sales], \"m11\", [Order days]), Axis2[Subcategory] = \"Binders\")",
+    "expected": [
+      203412.733,
+      30221.7633,
+      0.1485736062550224,
+      1316.0,
+      154.56894604863223,
+      0.3722915298752462,
+      1523.0,
+      5974.0,
+      4.53951367781155,
+      22.964865729483282,
+      18.56,
+      776.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Sales], \"m1\", [Profit], \"m2\", [Margin], \"m3\", [Orders], \"m4\", [Order value], \"m5\", [Mean discount], \"m6\", [Lines], \"m7\", [Units sold], \"m8\", [Units per order], \"m9\", [Profit per order], \"m10\", [Median line sales], \"m11\", [Order days]), Axis3[Region] = \"West\")",
+    "expected": [
+      725457.8245,
+      108418.4489,
+      0.14944831420727203,
+      1611.0,
+      450.3152231533209,
+      0.10933499843896347,
+      3203.0,
+      12266.0,
+      7.613904407200496,
+      67.29885096213532,
+      60.84,
+      845.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Sales], \"m1\", [Profit], \"m2\", [Margin], \"m3\", [Orders], \"m4\", [Order value], \"m5\", [Mean discount], \"m6\", [Lines], \"m7\", [Units sold], \"m8\", [Units per order], \"m9\", [Profit per order], \"m10\", [Median line sales], \"m11\", [Order days]), Axis4[Segment] = \"Consumer\")",
+    "expected": [
+      1161401.3449999997,
+      134119.2092,
+      0.11548050101491836,
+      2586.0,
+      449.11111562258304,
+      0.15814101329223657,
+      5191.0,
+      19521.0,
+      7.548723897911833,
+      51.86357664346482,
+      53.72,
+      1044.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Sales], \"m1\", [Profit], \"m2\", [Margin], \"m3\", [Orders], \"m4\", [Order value], \"m5\", [Mean discount], \"m6\", [Lines], \"m7\", [Units sold], \"m8\", [Units per order], \"m9\", [Profit per order], \"m10\", [Median line sales], \"m11\", [Order days]), Axis5[Date] = DATE(2016,9,5))",
+    "expected": [
+      5226.348,
+      425.51540000000006,
+      0.08141734917001318,
+      19.0,
+      275.07094736842106,
+      0.21052631578947367,
+      38.0,
+      145.0,
+      7.631578947368421,
+      22.395547368421056,
+      60.519,
+      1.0
+    ]
+  }
+]

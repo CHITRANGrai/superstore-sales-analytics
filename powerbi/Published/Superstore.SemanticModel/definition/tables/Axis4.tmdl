@@ -1,0 +1,18 @@
+table 'Axis4'
+	lineageTag: aa031c91-3d1a-5792-afbf-b67ef31d25f8
+
+	column 'Segment'
+		dataType: string
+		lineageTag: e365c9bc-c0e7-5193-bc1a-ea36b6a66161
+		summarizeBy: none
+		sourceColumn: Segment
+
+	partition 'Axis4' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\superstore-sales-analytics\powerbi\Published\csv\Axis4.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Segment", type text}}, "en-US")
+			in
+				Typed

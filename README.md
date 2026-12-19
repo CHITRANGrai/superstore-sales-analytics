@@ -68,7 +68,7 @@ https://superstore-sales-analytics-seven.vercel.app
 ## Excel and Power BI
 
 - Excel: `excel/superstore-sales-analytics.xlsx`. The Dashboard KPIs are formulas against the Calculations sheet. Margin on each cleaned row is a formula. Pivot tables and slicers are not generated. Add them in Excel from the CleanData table if you want them.
-- Power BI: `powerbi/Superstore.pbip`, `powerbi/measures.dax`, `powerbi/theme.json`, and `powerbi/BUILD_GUIDE.md`. Generated, NOT verified. There is no .pbix file. Open the .pbip in Power BI Desktop and save the .pbix yourself.
+- Power BI: [Download Superstore.pbix](https://github.com/CHITRANGrai/superstore-sales-analytics/raw/refs/heads/master/powerbi/Published/Superstore.pbix) · [Editable project and validation](powerbi/Published/README.md). Three interactive pages, reopened and tested in Power BI Desktop.
 
 ## License
 

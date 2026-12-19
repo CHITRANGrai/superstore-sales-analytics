@@ -1,0 +1,18 @@
+table 'Axis1'
+	lineageTag: d073e653-5bd8-583a-9144-01a4fa94e9d3
+
+	column 'Year'
+		dataType: int64
+		lineageTag: 091f1325-6364-58cc-8fff-fdd98982a82e
+		summarizeBy: none
+		sourceColumn: Year
+
+	partition 'Axis1' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\superstore-sales-analytics\powerbi\Published\csv\Axis1.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Year", Int64.Type}}, "en-US")
+			in
+				Typed

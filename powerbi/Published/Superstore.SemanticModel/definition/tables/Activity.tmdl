@@ -1,0 +1,127 @@
+table 'Activity'
+	lineageTag: 733922d4-aa13-54d7-823d-fe9acb7c6cda
+
+	measure 'Sales' = SUM(Activity[Line sales])
+		formatString: $#,0.00
+		lineageTag: f5ae4230-5ea3-5862-b1e7-6b6662921769
+
+	measure 'Profit' = SUM(Activity[Line profit])
+		formatString: $#,0.00
+		lineageTag: ac041964-6a59-57e1-8436-883eb834d680
+
+	measure 'Margin' = DIVIDE([Profit], [Sales])
+		formatString: 0.00%
+		lineageTag: 8df09323-58cb-5f43-88c2-3d4e7da6a162
+
+	measure 'Orders' = DISTINCTCOUNT(Activity[Order number])
+		formatString: #,0
+		lineageTag: 971d47c8-c6ed-5529-805b-720eb115c27e
+
+	measure 'Order value' = DIVIDE([Sales], [Orders])
+		formatString: $#,0.00
+		lineageTag: 880ec9c2-44ff-5a4e-b3ae-7e332763056b
+
+	measure 'Mean discount' = AVERAGE(Activity[Discount rate])
+		formatString: 0.00%
+		lineageTag: 02b1ddd5-b8bf-5a7c-99b8-82150d9e0621
+
+	measure 'Lines' = COUNTROWS(Activity)
+		formatString: #,0
+		lineageTag: 83954cf9-ec30-5686-8796-4c74d6cccbcf
+
+	measure 'Units sold' = SUM(Activity[Units])
+		formatString: #,0
+		lineageTag: 04def661-45b2-575e-8735-16e1ad96eaa8
+
+	measure 'Units per order' = DIVIDE([Units sold], [Orders])
+		formatString: #,0.00
+		lineageTag: 33cc3d85-1d45-5efb-816b-e81ffde58dad
+
+	measure 'Profit per order' = DIVIDE([Profit], [Orders])
+		formatString: $#,0.00
+		lineageTag: a07e08c8-7ef5-5d9f-b72f-82bead509bc7
+
+	measure 'Median line sales' = MEDIAN(Activity[Line sales])
+		formatString: $#,0.00
+		lineageTag: 0c1566ba-691b-5857-8444-55067798382f
+
+	measure 'Order days' = DISTINCTCOUNT(Activity[Date])
+		formatString: #,0
+		lineageTag: 00900c76-77b5-5524-b2b8-6a15826004db
+
+	column 'Line'
+		dataType: int64
+		lineageTag: b990eedb-c199-50c9-81d2-0d76cef7364e
+		summarizeBy: none
+		sourceColumn: Line
+
+	column 'Order number'
+		dataType: string
+		lineageTag: fba30267-b769-5926-92d6-736fe4336832
+		summarizeBy: none
+		sourceColumn: Order number
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: 21e8a8cb-df95-55dc-b915-6b7ee64ddce1
+		summarizeBy: none
+		sourceColumn: Date
+		formatString: yyyy-MM-dd
+
+	column 'Year'
+		dataType: int64
+		lineageTag: 3ab660ef-9843-5cc0-8c4a-7411c68fd849
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Region'
+		dataType: string
+		lineageTag: fbf2589c-efff-51ec-a7e2-2a9458638795
+		summarizeBy: none
+		sourceColumn: Region
+
+	column 'Segment'
+		dataType: string
+		lineageTag: e7ed092f-6389-5695-a312-b3a0a4643f34
+		summarizeBy: none
+		sourceColumn: Segment
+
+	column 'Subcategory'
+		dataType: string
+		lineageTag: fc80853b-8a52-5666-a50a-66c83d8edcf4
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+	column 'Line sales'
+		dataType: double
+		lineageTag: 9435a347-67dc-52c6-b181-719ed73c41c3
+		summarizeBy: none
+		sourceColumn: Line sales
+
+	column 'Line profit'
+		dataType: double
+		lineageTag: 42851aa1-fee6-5132-b87d-b6d2f56a846b
+		summarizeBy: none
+		sourceColumn: Line profit
+
+	column 'Discount rate'
+		dataType: double
+		lineageTag: 229aa2ea-52b5-5c88-a8fa-c46698794833
+		summarizeBy: none
+		sourceColumn: Discount rate
+
+	column 'Units'
+		dataType: int64
+		lineageTag: c2651891-cadd-57d7-9b2e-8301f24fa302
+		summarizeBy: none
+		sourceColumn: Units
+
+	partition 'Activity' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\superstore-sales-analytics\powerbi\Published\csv\Activity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Line", Int64.Type}, {"Order number", type text}, {"Date", type date}, {"Year", Int64.Type}, {"Region", type text}, {"Segment", type text}, {"Subcategory", type text}, {"Line sales", type number}, {"Line profit", type number}, {"Discount rate", type number}, {"Units", Int64.Type}}, "en-US")
+			in
+				Typed
